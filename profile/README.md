@@ -21,27 +21,27 @@ A stock hobby servo such as the SG90 or MG90 takes a PWM pulse and reports nothi
 
 To build a servo and run it from a computer:
 
-1. Build an [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) dev board. JLCPCB assembles it. The builder solders the pin headers and closes one solder jumper by hand. The 50 x 40 mm board is outside the servo and connects to the motor and potentiometer of a gutted hobby servo. It runs on a 1S-2S LiPo or on the 5 V of a WCH-LinkE. The repository holds the Rev. 3A design. The firmware is configured for Rev. 2B today, and Rev. 3A support follows when a Rev. 3A board runs.
-2. Build the servo firmware from the osc-dev-v006 repository with nightly Rust. Flash it over a WCH-LinkE with [wlink](https://github.com/ch32-rs/wlink). The osc-dev-v006 README covers the JLCPCB order, the wiring and the first flash.
-3. Flash the WCH-LinkE with the adapter firmware from [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32). Wire it to the servo's bus. The WCH-LinkE switches between the stock probe and the adapter over USB, so one WCH-LinkE does both jobs.
+1. Build an [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) dev board. JLCPCB assembles it. The builder solders the pin headers and closes one solder jumper by hand. The 50 x 40 mm board is outside the servo and connects to the motor and potentiometer of a gutted hobby servo. It runs on a 1S-2S LiPo or on the 5 V of a WCH-LinkE. The repository holds the Rev. 3A design. The first firmware release targets Rev. 3A.
+2. Get the app and bootloader images of the board's revision from a release zip of [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware), or build them in that repository with nightly Rust. Flash them over a WCH-LinkE with [wlink](https://github.com/ch32-rs/wlink). The osc-dev-v006 README covers the JLCPCB order, the wiring and the first flash.
+3. Flash the WCH-LinkE with the adapter firmware from [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32). Wire it to the servo's bus. The WCH-LinkE switches between the stock probe and the adapter over USB, so one WCH-LinkE does both jobs.
 4. Find the servo and read its registers with the [osc-bus](https://github.com/OpenServoCore/osc-bus) command line tool, or with the [osc-web](https://github.com/OpenServoCore/osc-web) GUI in a Chromium browser.
 5. Measure the servo with [osc-ident](https://github.com/OpenServoCore/osc-ident). osc-ident computes the constants for the servo's control loops and installs them. Until then, the servo runs open loop only.
 
-The [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) swap board goes inside the servo case. Its repository has no firmware yet. The servo firmware runs on the dev board.
+The [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) swap board goes inside the servo case. osc-servo-firmware has a board config for its Rev. 1A.
 
 Other starting points:
 
-- **Drive servos from a program.** [osc-client](https://github.com/OpenServoCore/osc-client) is the Rust library that the host tools are built on. It runs on the desktop and in the browser.
-- **Work on the firmware.** The servo firmware crates are [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core), [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) and [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32). A board repository such as osc-dev-v006 builds its image from them. [osc-integration](https://github.com/OpenServoCore/osc-integration) runs the servo firmware and the adapter's bus code together on a simulated bus with `cargo test`. It needs no hardware.
-- **Use a library.** The protocol, the control table, the DMA buffers, the mem routines and the bootloader are separate crates. The Repositories section below lists them. Each README gives its dependency line. Most of the crates are not on crates.io yet. They are used as git dependencies.
+- **Drive servos from a program.** [osc-client](https://github.com/OpenServoCore/osc-client) is the Rust library that the host tools are built on. [osc-client-web](https://github.com/OpenServoCore/osc-client-web) is its build for the browser. A robot's own controller can run the bus itself with [osc-bus-controller](https://github.com/OpenServoCore/osc-bus-controller).
+- **Work on the firmware.** The servo firmware crates are [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core), [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) and [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32). [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) builds the images of each board revision from them. [osc-integration](https://github.com/OpenServoCore/osc-integration) runs the servo firmware and the adapter's bus code together on a simulated bus with `cargo test`. It needs no hardware.
+- **Use a library.** The protocol, the control table, the DMA buffers, the mem routines and the bootloader are separate crates. The Repositories section below lists them. Each README gives its dependency line. tinymem, dma-buffers, control-table and osc-protocol are on crates.io. The other crates are used as git dependencies.
 
 ## How the pieces fit
 
-**The adapter owns the bus timing.** A host program sends requests to the adapter over USB. The adapter sends the frames on the bus. It keeps to every reply window of the protocol and returns the replies. A program on the computer never times anything on the wire.
+**The bus controller owns the bus timing.** The host decides what to send. The bus controller runs the wire. It sends the frames, keeps to every reply window of the protocol and returns the replies. On a computer, the bus controller runs in the USB adapter. A host program sends its requests to the adapter over USB. A program on the computer never times anything on the wire. A robot's main controller can run the bus controller itself. It runs one bus controller for each bus.
 
 **A host sees a servo as a control table.** A host reads and writes the servo's registers by address. The same table definition is compiled into the firmware and the host tools, so both agree on every address. A change lasts until the servo reboots, unless the host saves it.
 
-**The firmware is in layers.** The kernel and the drivers contain no chip code. A chip crate runs them on the CH32V006. A board crate states the board's pins and sense chain in one `board.toml` file. A new board needs a new board crate. A new chip needs a new chip crate.
+**The firmware is in layers.** The kernel and the drivers contain no chip code. A chip crate runs them on the CH32V006. Each board revision states its pins and sense chain in one board config in osc-servo-firmware. A new board revision needs a new board config. A new chip needs a new chip crate.
 
 [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows which crate builds on which.
 
@@ -49,28 +49,34 @@ Other starting points:
 
 **Boards** (KiCad)
 
-- [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) - the CH32V006 development board, with the servo firmware image and its bootloader.
-- [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) - the swap board that fits inside an SG90 or MG90 servo. Its firmware is not in the repository yet.
+- [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) - the CH32V006 development board.
+- [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) - the swap board that fits inside an SG90 or MG90 servo.
 - [osc-dev-m007](https://github.com/OpenServoCore/osc-dev-m007) - a CH32M007 development board for brushed and BLDC motors. It has no OpenServoCore firmware.
 
 **Servo firmware**
 
+- [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) - the board config of each board revision, and the servo image and the bootloader built from it. Its releases hold one zip of images per board revision.
 - [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core) - the chip-independent kernel: control loops, estimators, protections and the bus services.
 - [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) - the chip-independent bus, telemetry and LED drivers.
 - [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32) - the CH32V006 chip layer that runs the kernel and the drivers.
-- [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) - reads a board's board config (`board.toml`), checks it and writes the `BoardConfig` for the firmware build.
+- [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) - reads a board config, checks it and writes the `BoardConfig` for the firmware build.
 - [osc-integration](https://github.com/OpenServoCore/osc-integration) - the simulated servo and adapter, the timing simulation and the integration tests.
 
-**USB adapter**
+**Bus controller and USB adapter**
 
-- [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) - the adapter firmware for a WCH-LinkE, and the `osc-adapter-link` crate that a client program uses.
+- [osc-bus-controller](https://github.com/OpenServoCore/osc-bus-controller) - the bus controller. It runs one exchange at a time on a servo bus and keeps every protocol deadline. It has no chip code, so a USB adapter or a robot's own controller can run it.
+- [osc-adapter-link](https://github.com/OpenServoCore/osc-adapter-link) - the records that a client exchanges with the USB adapter, and their specification.
+- [osc-adapter-core](https://github.com/OpenServoCore/osc-adapter-core) - the chip-independent part of the adapter: the link server, the USB pipe and the activity LED.
+- [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) - the adapter on the CH32V305: the chip layer and the firmware image for a WCH-LinkE.
 
 **Host tools**
 
 - [osc-bus](https://github.com/OpenServoCore/osc-bus) - command line tool for discovery, ids, bus rates, registers and firmware updates.
 - [osc-web](https://github.com/OpenServoCore/osc-web) - web GUI over WebUSB.
-- [osc-client](https://github.com/OpenServoCore/osc-client) - Rust library for host programs, with WebUSB bindings.
+- [osc-client](https://github.com/OpenServoCore/osc-client) - Rust library for host programs.
+- [osc-client-web](https://github.com/OpenServoCore/osc-client-web) - osc-client in the browser over WebUSB, as the npm package `@openservocore/client`.
 - [osc-ident](https://github.com/OpenServoCore/osc-ident) - identification, calibration and tuning: measures a servo, computes its constants and installs them.
+- [osc-ident-web](https://github.com/OpenServoCore/osc-ident-web) - the osc-ident identification run in the browser, as the npm package `@openservocore/client-ident`.
 - [osc-bench](https://github.com/OpenServoCore/osc-bench) - hardware tests and wire measurement tools for a bench rig.
 
 **Protocol and libraries**
@@ -96,7 +102,7 @@ Projects outside OpenServoCore can also use these crates.
 - [Control theory](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/control-theory.md) - the servo's control path, from the sensor front ends to the loops, the estimators and the limits.
 - [Servo kernel](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/osc-servo-kernel.md) - the tick and its phases, the interrupt priorities and the cycle budget.
 - [Servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md) - the servo's side of the bus, with DMA, framing by the break and the clock discipline.
-- [Adapter link](https://github.com/OpenServoCore/osc-host-ch32/blob/main/docs/osc-adapter-link.md) - how a host talks to the adapter over USB.
+- [Adapter link](https://github.com/OpenServoCore/osc-adapter-link/blob/main/docs/osc-adapter-link.md) - how a host talks to the adapter over USB.
 - [Testing](https://github.com/OpenServoCore/osc-integration/blob/main/docs/testing.md) - unit tests, the simulation and the bench tests, and what each one covers.
 - [tinyboot handbook](https://openservocore.github.io/tinyboot/) - the bootloader's guide, CLI and porting notes.
 
