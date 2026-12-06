@@ -25,7 +25,7 @@ To build a servo and run it from a computer:
 2. Build the servo firmware from the osc-dev-v006 repository with nightly Rust. Flash it over a WCH-LinkE with [wlink](https://github.com/ch32-rs/wlink). The osc-dev-v006 README covers the JLCPCB order, the wiring and the first flash.
 3. Flash the WCH-LinkE with the adapter firmware from [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32). Wire it to the servo's bus. The WCH-LinkE switches between the stock probe and the adapter over USB, so one WCH-LinkE does both jobs.
 4. Find the servo and read its registers with the [osc-bus](https://github.com/OpenServoCore/osc-bus) command line tool, or with the [osc-web](https://github.com/OpenServoCore/osc-web) GUI in a Chromium browser.
-5. Measure the servo with [osc-ident](https://github.com/OpenServoCore/osc-ident). osc-ident computes the constants for the servo's control loops and installs them.
+5. Measure the servo with [osc-ident](https://github.com/OpenServoCore/osc-ident). osc-ident computes the constants for the servo's control loops and installs them. Until then, the servo runs open loop only.
 
 The [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) swap board goes inside the servo case. Its repository has no firmware yet. The servo firmware runs on the dev board.
 
@@ -102,7 +102,7 @@ Projects outside OpenServoCore can also use these crates.
 
 ## Contributing
 
-Bug reports and pull requests go to the repository they concern. The Contributing section of each README lists the checks that CI runs on a pull request.
+Questions and ideas go to [Discussions](https://github.com/orgs/OpenServoCore/discussions). Bug reports and pull requests go to the repository they concern. The Contributing section of each README lists the checks that CI runs on a pull request.
 
 ## AI use
 
