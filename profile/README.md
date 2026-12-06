@@ -58,7 +58,7 @@ Other starting points:
 - [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core) - the chip-independent kernel: control loops, estimators, protections and the bus services.
 - [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) - the chip-independent bus, telemetry and LED drivers.
 - [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32) - the CH32V006 chip layer that runs the kernel and the drivers.
-- [osc-board-file](https://github.com/OpenServoCore/osc-board-file) - reads a board's `board.toml` and writes the board configuration for the firmware build.
+- [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) - reads a board's board config (`board.toml`), checks it and writes the `BoardConfig` for the firmware build.
 - [osc-integration](https://github.com/OpenServoCore/osc-integration) - the simulated servo and adapter, the timing simulation and the integration tests.
 
 **USB adapter**

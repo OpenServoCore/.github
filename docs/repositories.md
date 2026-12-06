@@ -19,8 +19,8 @@ A servo image is built in the board's repository, for example in the `firmware/`
 
 | Layer | Repository | What it holds |
 |---|---|---|
-| Board | osc-dev-v006 `firmware/` | `board.toml` with the board's pins, sense chain, protection limits and bus defaults, the app image and the bootloader image |
-| Board file reader | [osc-board-file](https://github.com/OpenServoCore/osc-board-file) | Turns `board.toml` into the board configuration at build time |
+| Board | osc-dev-v006 `firmware/` | The board config, `board.toml`, with the board's pins, sense chain, protection limits and bus defaults, the app image and the bootloader image |
+| Board config reader | [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) | Checks the board config and turns it into the firmware's `BoardConfig` at build time |
 | Chip | [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32) | The CH32V006 HAL, the providers of the kernel's and drivers' traits, and the runtime with the interrupt handlers |
 | Drivers | [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) | The bus driver, the telemetry lane and the status LED, with no chip code |
 | Kernel | [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core) | The control loops, estimators, protections and bus services, with no chip code |
@@ -39,15 +39,15 @@ Each crate in the table below takes its OpenServoCore dependencies from git, fro
 | osc-servo-core | osc-servo-abi, control-table, osc-protocol |
 | osc-servo-drivers | osc-servo-core, osc-servo-abi, control-table, osc-protocol, dma-buffers |
 | osc-servo-ch32 | osc-servo-drivers, osc-servo-core, osc-servo-abi, osc-protocol, dma-buffers, tinymem |
-| osc-dev-v006 firmware | osc-servo-ch32, tinymem, tinyboot-ch32 (crates.io), osc-board-file (build) |
+| osc-dev-v006 firmware | osc-servo-ch32, tinymem, tinyboot-ch32 (crates.io), osc-board-spec (build) |
 | osc-host-ch32 | osc-protocol, osc-servo-abi, dma-buffers, tinymem |
-| osc-integration | osc-servo-core, osc-servo-drivers, osc-servo-abi, osc-protocol, control-table, dma-buffers, osc-board-file, osc-host-ch32 |
+| osc-integration | osc-servo-core, osc-servo-drivers, osc-servo-abi, osc-protocol, control-table, dma-buffers, osc-board-spec, osc-host-ch32 |
 | osc-client | osc-host-ch32, osc-servo-core, osc-servo-abi, osc-protocol, osc-integration |
 | osc-bus | osc-client, osc-servo-abi, osc-protocol |
 | osc-ident | osc-client, osc-servo-core, osc-servo-abi, osc-protocol |
 | osc-bench | osc-client, osc-host-ch32, osc-servo-core, osc-servo-abi, osc-protocol |
 
-control-table, dma-buffers, tinymem, tinyboot and osc-board-file depend on no other OpenServoCore crate.
+control-table, dma-buffers, tinymem, tinyboot and osc-board-spec depend on no other OpenServoCore crate.
 
 The version of osc-servo-core is the firmware version. osc-servo-abi gives the version of the control table layout as `LAYOUT_MAJOR` and `LAYOUT_MINOR`. The major and minor numbers of osc-servo-core must equal these two values. If they do not, osc-servo-core does not build.
 
