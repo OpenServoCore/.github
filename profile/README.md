@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-OpenServoCore is open hardware and Rust firmware that turn a cheap hobby servo into a smart servo on a bus.
+OpenServoCore is open hardware and Rust firmware that turn a hobby servo into a smart servo on a bus.
 
 A stock hobby servo such as the SG90 or MG90 takes a PWM pulse and reports nothing back. OpenServoCore replaces the servo's controller board with one that runs its own current, velocity and position loops. The servo reports its position, motor current, voltages and temperature to a host over a three-wire bus (ground, power and data), and many servos share one bus. A USB adapter connects the bus to a computer, and the host tools set up, update and tune the servos.
 
@@ -21,7 +21,7 @@ A stock hobby servo such as the SG90 or MG90 takes a PWM pulse and reports nothi
 
 To build a servo and run it from a computer:
 
-1. Build an [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) dev board. JLCPCB assembles it for about $12 a board in a batch of five. The builder solders the pin headers and closes one solder jumper by hand. The 50 x 40 mm board is outside the servo and connects to the motor and potentiometer of a gutted hobby servo. It runs on a 1S-2S LiPo or on the 5 V of a WCH-LinkE. The repository holds the Rev. 3A design. The firmware is configured for Rev. 2B today, and Rev. 3A support follows when a Rev. 3A board runs.
+1. Build an [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) dev board. JLCPCB assembles it. The builder solders the pin headers and closes one solder jumper by hand. The 50 x 40 mm board is outside the servo and connects to the motor and potentiometer of a gutted hobby servo. It runs on a 1S-2S LiPo or on the 5 V of a WCH-LinkE. The repository holds the Rev. 3A design. The firmware is configured for Rev. 2B today, and Rev. 3A support follows when a Rev. 3A board runs.
 2. Build the servo firmware from the osc-dev-v006 repository with nightly Rust. Flash it over a WCH-LinkE with [wlink](https://github.com/ch32-rs/wlink). The osc-dev-v006 README covers the JLCPCB order, the wiring and the first flash.
 3. Flash the WCH-LinkE with the adapter firmware from [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32). Wire it to the servo's bus. The WCH-LinkE switches between the stock probe and the adapter over USB, so one WCH-LinkE does both jobs.
 4. Find the servo and read its registers with the [osc-bus](https://github.com/OpenServoCore/osc-bus) command line tool, or with the [osc-web](https://github.com/OpenServoCore/osc-web) GUI in a Chromium browser.
