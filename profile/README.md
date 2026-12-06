@@ -12,7 +12,7 @@ A stock hobby servo such as the SG90 or MG90 takes a PWM pulse and reports nothi
 ## Highlights
 
 - Open KiCad boards built around the CH32V006. The CH32V006 is a 48 MHz RISC-V microcontroller. The boards sense the motor current in both directions.
-- A bus protocol of its own, named osc-native. It uses half-duplex UART on the servo's signal wire at 0.5 to 3 Mbit/s, and the bus is chained from servo to servo.
+- A bus protocol of its own, the OSC protocol. It uses half-duplex UART on the servo's signal wire at 0.5 to 3 Mbit/s, and the bus is chained from servo to servo.
 - A simulation on a desktop computer tests the servo firmware and the adapter together, with no hardware.
 - A stock WCH-LinkE debug probe becomes the USB adapter. A command line tool, a browser GUI and an identification tool run on the computer.
 - A converted servo takes commands over the bus only. It does not take hobby PWM pulses.
@@ -77,7 +77,7 @@ Other starting points:
 
 Projects outside OpenServoCore can also use these crates.
 
-- [osc-protocol](https://github.com/OpenServoCore/osc-protocol) - the osc-native bus protocol: its specification and a `no_std` crate that builds and parses its frames.
+- [osc-protocol](https://github.com/OpenServoCore/osc-protocol) - the OSC bus protocol: its specification and a `no_std` crate that builds and parses its frames.
 - [osc-servo-abi](https://github.com/OpenServoCore/osc-servo-abi) - the servo's control table, bus rates and identity values, with a JSON descriptor of each table layout.
 - [control-table](https://github.com/OpenServoCore/control-table) - a `no_std` register table library, built by derive macros.
 - [dma-buffers](https://github.com/OpenServoCore/dma-buffers) - ring and queue buffers for DMA transfers on small microcontrollers.
@@ -92,7 +92,7 @@ Projects outside OpenServoCore can also use these crates.
 ## Further reading
 
 - [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) - the path from a host program to the servo, and the dependencies between the crates.
-- [osc-native specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) - the frames, the instructions, the management plane and the timing rules of the bus.
+- [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) - the frames, the instructions, the management plane and the timing rules of the bus.
 - [Control theory](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/control-theory.md) - the servo's control path, from the sensor front ends to the loops, the estimators and the limits.
 - [Servo kernel](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/osc-servo-kernel.md) - the tick and its phases, the interrupt priorities and the cycle budget.
 - [Servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md) - the servo's side of the bus, with DMA, framing by the break and the clock discipline.
