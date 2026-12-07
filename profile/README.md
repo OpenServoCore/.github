@@ -112,9 +112,11 @@ Questions and ideas go to [Discussions](https://github.com/orgs/OpenServoCore/di
 
 ## AI use
 
-I use AI heavily in this project. Claude writes much of the code and drafts most of the documents.
+Most of the code and most of the documentation in OpenServoCore are written with AI assistance. The project uses AI openly, as a normal part of how it is built.
 
-This does not make the project vibe-coded. I review every line before it is merged. The code also has to pass checks, and the checks are the same however the code was written. CI builds and tests every crate. A discrete-event simulation runs the production crates. It caught more than a dozen real bugs before they reached silicon. The turnaround times in the [servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md) document were measured on the bench. The project also did not come from one prompt. Its history spans several years and many revisions of the hardware and the firmware.
+Every change passes the same checks, whatever tool wrote it. The maintainer reviews every change before it is merged. CI builds and tests every crate. A discrete-event simulation runs the production crates, and it found more than a dozen real bugs before they reached silicon. The turnaround times in the [servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md) document were measured on the bench.
+
+Contributions are welcome, written by hand or with AI. The documentation is a good place to start. If a page is unclear or reads as machine-written, a pull request that makes it easier for a person to read is welcome.
 
 ## License
 
