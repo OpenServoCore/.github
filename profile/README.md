@@ -106,6 +106,13 @@ Projects outside OpenServoCore can also use these crates.
 - [Testing](https://github.com/OpenServoCore/osc-integration/blob/main/docs/testing.md) - unit tests, the simulation and the bench tests, and what each one covers.
 - [tinyboot handbook](https://openservocore.github.io/tinyboot/) - the bootloader's guide, CLI and porting notes.
 
+## Inspiration
+
+OpenServoCore grew from two earlier open projects.
+
+- [ServoProject](https://github.com/adamb314/ServoProject) by Adam Bäckström gets better control out of a hobby servo with a second encoder, a Kalman filter and system identification. The control design of OpenServoCore builds on it.
+- The [Smarter Micro Servo (SMS) Mod](https://hackaday.io/project/176678-smarter-micro-servo-sms-mod) by pat92fr ([source](https://github.com/pat92fr/SMSMod)) puts a controller board inside an MG90S, on a serial bus. The current sensing of OpenServoCore and its ADC sampling timed by center-aligned PWM come from it.
+
 ## Contributing
 
 Questions and ideas go to [Discussions](https://github.com/orgs/OpenServoCore/discussions). Bug reports and pull requests go to the repository they concern. The Contributing section of each README lists the checks that CI runs on a pull request.
