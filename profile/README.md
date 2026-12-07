@@ -65,8 +65,8 @@ Other starting points:
 **Bus controller and USB adapter**
 
 - [osc-bus-controller](https://github.com/OpenServoCore/osc-bus-controller) - the bus controller. It runs one exchange at a time on a servo bus and keeps every protocol deadline. It has no chip code, so a USB adapter or a robot's own controller can run it.
-- [osc-adapter-link](https://github.com/OpenServoCore/osc-adapter-link) - the records that a client exchanges with the USB adapter, and their specification.
-- [osc-adapter-core](https://github.com/OpenServoCore/osc-adapter-core) - the chip-independent part of the adapter: the link server, the USB pipe and the activity LED.
+- [osc-adapter-protocol](https://github.com/OpenServoCore/osc-adapter-protocol) - the OSC adapter protocol: the records that a client exchanges with the USB adapter, and their specification.
+- [osc-adapter-core](https://github.com/OpenServoCore/osc-adapter-core) - the chip-independent part of the adapter: the protocol server, the USB pipe and the activity LED.
 - [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) - the adapter on the CH32V305: the chip layer and the firmware image for a WCH-LinkE.
 
 **Host tools**
@@ -102,7 +102,7 @@ Projects outside OpenServoCore can also use these crates.
 - [Control theory](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/control-theory.md) - the servo's control path, from the sensor front ends to the loops, the estimators and the limits.
 - [Servo kernel](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/osc-servo-kernel.md) - the tick and its phases, the interrupt priorities and the cycle budget.
 - [Servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md) - the servo's side of the bus, with DMA, framing by the break and the clock discipline.
-- [Adapter link](https://github.com/OpenServoCore/osc-adapter-link/blob/main/docs/osc-adapter-link.md) - how a host talks to the adapter over USB.
+- [OSC adapter protocol](https://github.com/OpenServoCore/osc-adapter-protocol/blob/main/docs/specification.md) - how a host talks to the adapter over USB.
 - [Testing](https://github.com/OpenServoCore/osc-integration/blob/main/docs/testing.md) - unit tests, the simulation and the bench tests, and what each one covers.
 - [tinyboot handbook](https://openservocore.github.io/tinyboot/) - the bootloader's guide, CLI and porting notes.
 
